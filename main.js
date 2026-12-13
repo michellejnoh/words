@@ -31,6 +31,9 @@
     // the French tab also remembers its last word, so 2 brings it back
     if (tab === "fr") document.querySelector('[data-tab="fr"]').href = "#fr" + (arg ? "/" + encodeURIComponent(arg) : "");
     current = tab;
+    // leaving a tab: release a search box that is now hidden
+    var ae = document.activeElement;
+    if (ae && ae !== document.body && !ae.getClientRects().length) ae.blur();
 
     if (tab === "en") window.EN.show(arg);
     if (tab === "th") window.TH.show(arg);
@@ -39,16 +42,35 @@
 
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
 
-  /* Keyboard shortcuts: / focuses the search box, 1 2 3 switch tabs, Esc leaves a box */
+  /* Keyboard shortcuts: / focuses the search box, 1 2 3 switch tabs, Esc leaves a box.
+     After a search the box gives up the cursor, so the shortcuts work straight away. */
+  function visible(el) { return !!(el && el.getClientRects().length); }
+
+  function typingIn(el) {
+    if (!el || el === document.body) return false;
+    var tag = el.tagName;
+    if (!(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable)) return false;
+    // a box in a tab that is now hidden still holds the cursor in some browsers: release it
+    if (!visible(el)) { el.blur(); return false; }
+    return true;
+  }
+
+  // the key, even when a Korean (or other) keyboard layout is active
+  function keyOf(e) {
+    var map = { Slash: "/", NumpadDivide: "/", Digit1: "1", Digit2: "2", Digit3: "3", Numpad1: "1", Numpad2: "2", Numpad3: "3" };
+    if (e.key === "/" || e.key === "1" || e.key === "2" || e.key === "3") return e.key;
+    return map[e.code] || e.key;
+  }
+
   document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
-    var t = e.target;
-    var typing = t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
-    if (typing) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = document.activeElement;
+    if (typingIn(t)) {
       if (e.key === "Escape") t.blur();
       return;
     }
-    if (e.key === "/") {
+    var k = keyOf(e);
+    if (k === "/") {
       var el = document.getElementById(SEARCH[current]);
       if (el) {
         e.preventDefault();
@@ -56,10 +78,19 @@
         if (el.select) el.select();
         window.scrollTo(0, 0);
       }
-    } else if (e.key === "1" || e.key === "2" || e.key === "3") {
-      var a = document.querySelector('[data-tab="' + tabs[+e.key - 1] + '"]');
+    } else if (k === "1" || k === "2" || k === "3") {
+      var a = document.querySelector('[data-tab="' + tabs[+k - 1] + '"]');
       if (a) { e.preventDefault(); location.hash = a.getAttribute("href"); }
     }
   });
+
+  // after Search, take the cursor out of the box (also hides the phone keyboard)
+  document.addEventListener("submit", function (e) {
+    if (/^(search|th-search|fr-search)$/.test(e.target.id)) {
+      var el = document.activeElement;
+      if (el && el.blur) el.blur();
+    }
+  });
+
   route();
 })();

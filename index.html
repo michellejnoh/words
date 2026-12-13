@@ -17,14 +17,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://michellejnoh.github.io/words/preview.png">
 
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://michellejnoh.github.io/words/apple-touch-icon.png">
-<link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://michellejnoh.github.io/words/apple-touch-icon-precomposed.png">
-<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" sizes="180x180" href="https://michellejnoh.github.io/words/apple-touch-icon.png?v=3">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="https://michellejnoh.github.io/words/apple-touch-icon-precomposed.png?v=3">
+<link rel="manifest" href="site.webmanifest?v=3">
 <meta name="apple-mobile-web-app-title" content="Words">
 <meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,6 +64,7 @@
     </div>
     <div id="status" class="status" role="status"></div>
     <article id="result"></article>
+    <p class="examples">Try <a href="#en/transportation">transportation</a> <a href="#en/linguistics">linguistics</a> <a href="#en/incredible">incredible</a> <a href="#en/psychology">psychology</a></p>
   </div>
 
   <!-- Thesaurus (part of the English tab) -->
@@ -83,16 +86,18 @@
     </div>
     <div id="th-status" class="status" role="status"></div>
     <article id="th-result"></article>
+    <p class="examples">Try <a href="#th/happy">happy</a> <a href="#th/bright">bright</a> <a href="#th/quick">quick</a> <a href="#th/beautiful">beautiful</a></p>
   </div>
 
   <!-- French -->
   <div class="panel" id="panel-fr" hidden>
     <form id="fr-search" autocomplete="off">
-      <span class="field"><input id="fr-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search a French word, e.g. maison, heureux, venir" aria-label="French word" lang="fr"><kbd class="hint slash">/</kbd></span>
+      <span class="field"><input id="fr-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search a French word" aria-label="French word" lang="fr"><kbd class="hint slash">/</kbd></span>
       <button type="submit">Search</button>
     </form>
     <div id="fr-status" class="status" role="status"></div>
     <article id="fr-result" lang="fr"></article>
+    <p class="examples">Try <a href="#fr/maison">maison</a> <a href="#fr/heureux">heureux</a> <a href="#fr/venir">venir</a> <a href="#fr/se%20lever">se lever</a> <a href="#fr/rapidement">rapidement</a></p>
   </div>
 
   <!-- IPA -->
