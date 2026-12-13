@@ -79,6 +79,7 @@
 
     main.forEach(function (e) {
       html += "<section><h2>" + U.esc(e.fl || "") + "</h2>";
+      html += '<div class="sense-grid">';
       var ss = senses(e);
       if (!ss.length) {
         // fall back to the short lists in meta
@@ -104,7 +105,7 @@
         });
         html += "</div>";
       });
-      html += "</section>";
+      html += "</div></section>";
     });
     html += '<label class="toggle"><input type="checkbox" id="th-ants"' + (showAnts() ? " checked" : "") + '> Show antonyms</label>';
     html += '<p class="note"><a href="' + MW_PAGE + encodeURIComponent(word) + '" target="_blank" rel="noopener">Full entry at Merriam-Webster Thesaurus</a></p>';

@@ -296,6 +296,8 @@
     html += '<div class="word">' + esc(display) + "</div>";
     html += '<div class="meta">' + [fl ? '<span class="fl">' + esc(fl) + "</span>" : "", pron ? "\\" + esc(pron) + "\\" : ""].filter(Boolean).join(" &nbsp; ") + "</div>";
 
+    // Two columns on wide screens: breakdown + etymology | definitions
+    html += '<div class="cols"><div class="col">';
     // Breakdown (filled in once the MorphoLex file for this letter has loaded)
     html += '<section><h2>Word breakdown</h2><div id="breakdown"><p class="note">Loading…</p></div>';
     var comps = mwComponents(etyTexts);
@@ -315,6 +317,7 @@
     }
     html += "</section>";
 
+    html += '</div><div class="col">';
     // Definitions, with Merriam-Webster's example sentences
     html += "<section><h2>Definitions</h2>";
     main.forEach(function (e) {
@@ -323,6 +326,7 @@
       html += definitionsHTML(e);
     });
     html += '<p class="note"><a href="' + MW_PAGE + encodeURIComponent(word) + '" target="_blank" rel="noopener">Full entry at Merriam-Webster</a></p></section>';
+    html += "</div></div>";
 
     resultEl.innerHTML = html;
 

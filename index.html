@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Words</title>
-<meta name="description" content="English word breakdowns, etymology and thesaurus, French verb conjugations, and a full IPA keyboard.">
+<meta name="description" content="English word breakdowns, etymology and thesaurus, a French dictionary (English and Korean meanings) with verb conjugations, and a full IPA keyboard.">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://michellejnoh.github.io/words/">
 <meta property="og:title" content="Words">
-<meta property="og:description" content="English word breakdowns, etymology and thesaurus, French verb conjugations, and a full IPA keyboard.">
+<meta property="og:description" content="English word breakdowns, etymology and thesaurus, a French dictionary (English and Korean meanings) with verb conjugations, and a full IPA keyboard.">
 <meta property="og:image" content="https://michellejnoh.github.io/words/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,14 +33,14 @@
   <header>
     <div class="top">
       <h1><a href="./">Words</a></h1>
+      <nav class="tabs" role="tablist">
+        <a href="#en" role="tab" data-tab="en"><kbd class="hint">1</kbd>English</a>
+        <a href="#fr" role="tab" data-tab="fr"><kbd class="hint">2</kbd>French</a>
+        <a href="#ipa" role="tab" data-tab="ipa"><kbd class="hint">3</kbd>IPA</a>
+      </nav>
       <button type="button" id="float" class="ghost small" title="Open a small window that stays on top of other apps">Float</button>
     </div>
     <p id="float-msg" class="note" hidden></p>
-    <nav class="tabs" role="tablist">
-      <a href="#en" role="tab" data-tab="en">English words</a>
-      <a href="#fr" role="tab" data-tab="fr">French verbs</a>
-      <a href="#ipa" role="tab" data-tab="ipa">IPA keyboard</a>
-    </nav>
   </header>
 
   <!-- English -->
@@ -50,7 +50,7 @@
       <a href="#th" data-sub="th">Thesaurus</a>
     </nav>
     <form id="search" autocomplete="off">
-      <input id="q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search an English word" aria-label="English word">
+      <span class="field"><input id="q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search an English word" aria-label="English word"><kbd class="hint slash">/</kbd></span>
       <button type="submit">Search</button>
     </form>
     <div id="keybox" class="keybox" hidden>
@@ -71,7 +71,7 @@
       <a href="#th" data-sub="th" class="on">Thesaurus</a>
     </nav>
     <form id="th-search" autocomplete="off">
-      <input id="th-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Find synonyms and antonyms" aria-label="English word for thesaurus">
+      <span class="field"><input id="th-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Find synonyms and antonyms" aria-label="English word for thesaurus"><kbd class="hint slash">/</kbd></span>
       <button type="submit">Search</button>
     </form>
     <div id="th-keybox" class="keybox" hidden>
@@ -87,10 +87,9 @@
 
   <!-- French -->
   <div class="panel" id="panel-fr" hidden>
-    <p class="sub">Conjugation in every tense</p>
     <form id="fr-search" autocomplete="off">
-      <input id="fr-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Type a French verb, e.g. venir, se lever" aria-label="French verb" lang="fr">
-      <button type="submit">Conjugate</button>
+      <span class="field"><input id="fr-q" type="text" enterkeyhint="search" autocapitalize="off" spellcheck="false" placeholder="Search a French word, e.g. maison, heureux, venir" aria-label="French word" lang="fr"><kbd class="hint slash">/</kbd></span>
+      <button type="submit">Search</button>
     </form>
     <div id="fr-status" class="status" role="status"></div>
     <article id="fr-result" lang="fr"></article>
@@ -98,9 +97,8 @@
 
   <!-- IPA -->
   <div class="panel" id="panel-ipa" hidden>
-    <p class="sub">Click symbols to type, then copy</p>
     <div class="ipa-box">
-      <textarea id="ipa-text" rows="2" spellcheck="false" autocapitalize="off" aria-label="IPA text" placeholder="Your IPA appears here"></textarea>
+      <textarea id="ipa-text" rows="2" spellcheck="false" autocapitalize="off" aria-label="IPA text" placeholder="Click symbols below to type IPA, then copy"></textarea>
       <div class="ipa-actions">
         <button type="button" id="ipa-copy">Copy</button>
         <button type="button" id="ipa-back" class="ghost" aria-label="Delete last symbol">⌫</button>
@@ -114,7 +112,8 @@
 
   <footer>
     <p>English definitions and etymology: <a href="https://www.merriam-webster.com" target="_blank" rel="noopener">Merriam-Webster’s Collegiate® Dictionary</a>. Word breakdown: <a href="https://github.com/hugomailhot/MorphoLex-en" target="_blank" rel="noopener">MorphoLex-en</a> (Sánchez-Gutiérrez et al., 2018, CC BY-NC-SA 4.0), with general meanings of each part.</p>
-    <p>French conjugations: the Lefff lexicon (via french-verbs-lefff), with links to <a href="https://leconjugueur.lefigaro.fr/" target="_blank" rel="noopener">Le Conjugueur</a> for each verb. IPA keyboard: symbols of the official IPA chart, arranged after <a href="https://ipa.typeit.org/full/" target="_blank" rel="noopener">TypeIt</a>.</p>
+    <p>French meanings: <a href="https://en.wiktionary.org" target="_blank" rel="noopener">Wiktionary</a> and <a href="https://ko.wiktionary.org" target="_blank" rel="noopener">위키낱말사전</a> (CC BY-SA). French conjugations: the Lefff lexicon (via french-verbs-lefff), with links to <a href="https://leconjugueur.lefigaro.fr/" target="_blank" rel="noopener">Le Conjugueur</a> for each verb. IPA keyboard: symbols of the official IPA chart, arranged after <a href="https://ipa.typeit.org/full/" target="_blank" rel="noopener">TypeIt</a>.</p>
+    <p class="keys-help">Shortcuts: <kbd>/</kbd> search &nbsp; <kbd>1</kbd> English &nbsp; <kbd>2</kbd> French &nbsp; <kbd>3</kbd> IPA &nbsp; <kbd>Esc</kbd> leave the search box</p>
     <p><a href="#" id="resetkey">Change dictionary key</a> &nbsp;·&nbsp; <a href="#" id="th-resetkey">Change thesaurus key</a></p>
   </footer>
 </main>
