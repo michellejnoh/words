@@ -110,8 +110,9 @@ h2 { padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 1
 h3 { font-size: 16px; font-weight: 700; margin: 18px 0 6px; }
 
 .word {
-  display: inline-block; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15;
-  background: var(--accent); padding: 2px 8px 4px; margin-left: -8px;
+  display: inline-block; font-size: 40px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1;
+  background: linear-gradient(transparent 60%, var(--accent) 60%, var(--accent) 94%, transparent 94%);
+  padding: 0 4px; margin-left: -4px;
 }
 .meta { color: var(--gray); margin-top: 6px; font-size: 15px; }
 .note { font-size: 14px; color: var(--gray); margin-top: 12px; line-height: 1.45; }
