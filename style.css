@@ -1,8 +1,8 @@
 /* Words — black and white, Helvetica Neue, one accent: Crayola Dandelion
    Type scale: 12 labels · 14 secondary · 16 body · 20 sub-heads · 40 headword
-   Controls: 44px tall (search, buttons), 40px (tabs, Float) */
+   Controls: 44px tall (search, buttons), 40px (Float) */
 :root {
-  --accent: #fddb6d;   /* Dandelion */
+  --accent: #eecb6a;   /* Dandelion, toned down (hue kept warm, no green) */
   --gray: #6b6b6b;
   --line: #000;
   --soft: #f3f3f3;
@@ -34,25 +34,29 @@ h2, .lang-lbl, .part .type, .sense .lbl, .mood-name {
 }
 
 /* ---------- header ---------- */
-header { margin-bottom: 22px; }
-.top { display: flex; align-items: center; gap: 24px; }
+header { margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid #e4e4e4; }
+.top { display: flex; align-items: center; gap: 40px; }
 h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
 h1 a { text-decoration: none; }
-.tabs { display: flex; border: 1px solid var(--line); flex: 0 1 420px; height: 40px; }
+/* tabs: text only. Active = black, bold, with the accent underline; others gray */
+.tabs { display: flex; align-items: baseline; gap: 28px; }
 .tabs a {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-  text-decoration: none; border-right: 1px solid var(--line); font-size: 15px;
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 0 5px;
+  text-decoration: none; font-size: 17px; font-weight: 500; color: var(--gray); border-bottom: 3px solid transparent;
 }
-.tabs a:last-child { border-right: none; }
-.tabs a.on { background: var(--accent); font-weight: 700; }
-.tabs a:not(.on):hover { background: var(--soft); }
-#float { margin-left: auto; height: 40px; }
+.tabs a:hover { color: #000; }
+.tabs a.on { color: #000; border-bottom-color: var(--accent); }
+#float {
+  margin-left: auto; height: auto; padding: 6px 0 5px; border: none; border-bottom: 3px solid transparent;
+  background: none; color: var(--gray); font-size: 15px;
+}
+#float:hover { background: none; color: #000; border-bottom-color: var(--accent); }
 
 kbd {
   font-family: var(--font); font-size: 11px; line-height: 1; min-width: 18px; text-align: center;
   padding: 3px 4px; border: 1px solid #c8c8c8; border-radius: 3px; color: var(--gray); background: #fff;
 }
-.tabs a.on kbd { border-color: #000; color: #000; background: transparent; }
+.tabs a.on kbd { border-color: #000; color: #000; }
 @media (hover: none) { kbd.hint, .keys-help, #float { display: none; } }
 
 /* ---------- search ---------- */
@@ -216,9 +220,8 @@ footer a { color: var(--gray); }
 @media (max-width: 720px) {
   main { padding: 18px 16px 40px; }
   .top { flex-wrap: wrap; gap: 12px; }
-  .tabs { order: 3; flex: 1 1 100%; }
-  .tabs a { font-size: 14px; }
-  #float { height: 34px; }
+  .tabs { order: 3; flex: 1 1 100%; gap: 24px; }
+  .tabs a { font-size: 16px; }
   .word { font-size: 32px; }
   section { margin-top: 28px; }
   .part { flex-basis: 100%; border-right: none; border-bottom: 1px solid var(--line); }
@@ -236,8 +239,8 @@ footer a { color: var(--gray); }
 .mini h1 { font-size: 18px; }
 .mini header { margin-bottom: 12px; }
 .mini .top { flex-wrap: wrap; gap: 10px; }
-.mini .tabs { order: 3; flex: 1 1 100%; height: 36px; }
-.mini .tabs a { font-size: 13px; }
+.mini .tabs { order: 3; flex: 1 1 100%; gap: 20px; }
+.mini .tabs a { font-size: 15px; padding: 3px 0 3px; }
 .mini footer, .mini #float, .mini #float-msg, .mini kbd.hint, .mini .examples { display: none; }
 .mini input, .mini button { height: 38px; font-size: 15px; }
 .mini button { padding: 0 12px; }
